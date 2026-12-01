@@ -316,9 +316,24 @@ std::string morloc_show(A x){
 // --- map (Functor) ---
 
 // Vector overloads
+// libstdc++ 14 builds the result from a view of the mapped values, sized from
+// the view and filled without a capacity check per element, which would keep
+// the loop from vectorizing. Other libraries may read that view as an input
+// range and grow the result as they go, so there it is reserved and appended.
+#if defined(_GLIBCXX_RELEASE) && _GLIBCXX_RELEASE >= 14
+#include <ranges>
+#define MORLOC_MAP_FROM_VIEW 1
+#endif
 template <class A, class F>
 auto morloc_map(F f, const std::vector<A>& xs) -> std::vector<std::invoke_result_t<F, A>> {
     using B = std::invoke_result_t<F, A>;
+#if defined(MORLOC_MAP_FROM_VIEW)
+    // std::vector<bool> reads the view as an input range.
+    if constexpr (!std::is_same_v<B, bool>) {
+        auto ys = xs | std::views::transform(std::ref(f));
+        return std::vector<B>(ys.begin(), ys.end());
+    }
+#endif
     std::vector<B> ys;
     ys.reserve(xs.size());
     for(const auto& x : xs) {
