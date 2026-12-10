@@ -1,4 +1,4 @@
-module test-root-cpp (test)
+module root-cpp.test (test)
 
 import root.test (rootSuite)
 import root-cpp
