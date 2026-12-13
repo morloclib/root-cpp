@@ -72,8 +72,10 @@ std::optional<int64_t> morloc_to_index(std::optional<T> x) {
 template <class A>
 A morloc_at(std::optional<int64_t> oi, const std::vector<A>& xs){
     if (!oi) throw std::runtime_error("morloc_at: index is nullopt");
-    int64_t i = *oi;
-    if (i < 0) i += static_cast<int64_t>(xs.size());
+    int64_t n = static_cast<int64_t>(xs.size());
+    int64_t i = *oi < 0 ? *oi + n : *oi;
+    if (i < 0 || i >= n)
+        throw std::out_of_range("index " + std::to_string(*oi) + " out of range for a list of length " + std::to_string(n));
     return xs[i];
 }
 
@@ -605,7 +607,11 @@ std::tuple<std::deque<A>, A> morloc_unsnoc(const std::deque<A>& xs) {
 template <class A>
 A morloc_at(std::optional<int64_t> oi, const std::deque<A>& xs){
     if (!oi) throw std::runtime_error("morloc_at: deque index is nullopt");
-    return xs[*oi];
+    int64_t n = static_cast<int64_t>(xs.size());
+    int64_t i = *oi < 0 ? *oi + n : *oi;
+    if (i < 0 || i >= n)
+        throw std::out_of_range("index " + std::to_string(*oi) + " out of range for a deque of length " + std::to_string(n));
+    return xs[i];
 }
 
 // --- Other list operations ---
