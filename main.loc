@@ -280,6 +280,33 @@ instance RealLike Int
 
 -- TotalInto: lossless total conversions, grouped by target.
 
+instance TotalInto Bool U8 where
+  %inline source Cpp from "core.hpp" ("morloc_into_u8" as into)
+
+instance TotalInto Bool U16 where
+  %inline source Cpp from "core.hpp" ("morloc_into_u16" as into)
+
+instance TotalInto Bool U32 where
+  %inline source Cpp from "core.hpp" ("morloc_into_u32" as into)
+
+instance TotalInto Bool U64 where
+  %inline source Cpp from "core.hpp" ("morloc_into_u64" as into)
+
+instance TotalInto Bool I8 where
+  %inline source Cpp from "core.hpp" ("morloc_into_i8" as into)
+
+instance TotalInto Bool I16 where
+  %inline source Cpp from "core.hpp" ("morloc_into_i16" as into)
+
+instance TotalInto Bool I32 where
+  %inline source Cpp from "core.hpp" ("morloc_into_i32" as into)
+
+instance TotalInto Bool I64 where
+  %inline source Cpp from "core.hpp" ("morloc_into_i64" as into)
+
+instance TotalInto Bool Int where
+  %inline source Cpp from "core.hpp" ("morloc_into_int" as into)
+
 instance TotalInto U8 U16 where
   %inline source Cpp from "core.hpp" ("morloc_into_u16" as into)
 

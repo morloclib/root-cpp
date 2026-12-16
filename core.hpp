@@ -256,6 +256,8 @@ inline To morloc_into_gen(From x){
     return static_cast<To>(x);
 }
 
+template<class F> inline uint8_t  morloc_into_u8(F x){ return morloc_into_gen<uint8_t>(x); }
+template<class F> inline int8_t   morloc_into_i8(F x){ return morloc_into_gen<int8_t>(x); }
 template<class F> inline uint16_t morloc_into_u16(F x){ return morloc_into_gen<uint16_t>(x); }
 template<class F> inline uint32_t morloc_into_u32(F x){ return morloc_into_gen<uint32_t>(x); }
 template<class F> inline uint64_t morloc_into_u64(F x){ return morloc_into_gen<uint64_t>(x); }
